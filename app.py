@@ -13,15 +13,24 @@ from dotenv import load_dotenv
 # Load secret environment variables (like API keys) from a .env file
 load_dotenv()
 
-# Serve static files from the current directory
-app = Flask(__name__, static_folder='.', static_url_path='')
+# Serve static files from the React build directory
+app = Flask(__name__, static_folder='ui/dist', static_url_path='/')
 app.secret_key = os.environ.get("SECRET_KEY", "academic-assistant-super-secret-key")
 # Enable CORS so our HTML frontend can talk to this API
 CORS(app)
 
-@app.route('/')
-def home():
-    return app.send_static_file('index.html')
+# Enforce a 50MB maximum file upload size
+app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024
+
+@app.route('/', defaults={'path': ''})
+@app.route('/<path:path>')
+def serve(path):
+    # If the path is an API route, this catch-all shouldn't handle it, 
+    # but Flask routes are matched specifically first.
+    if path != "" and os.path.exists(os.path.join(app.static_folder, path)):
+        return app.send_static_file(path)
+    else:
+        return app.send_static_file('index.html')
 
 UPLOAD_FOLDER = 'uploads'
 FAISS_FOLDER = 'faiss_indexes'

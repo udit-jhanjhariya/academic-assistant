@@ -101,6 +101,18 @@ Open a **second terminal window** and navigate to the `ui/` folder:
 4. Use the mode toggle in the chat interface to switch between **Standard Q&A** and **Research Extraction**.
 5. Ask your question! The AI will stream the response in real-time along with interactive source citations.
 
+## 🌍 Cloud Deployment (Render)
+
+This repository is pre-configured for easy deployment on [Render.com](https://render.com) using a Unified Web Service.
+
+1. **Connect to Render**: Create a new **Web Service** on Render and link this GitHub repository.
+2. **Build Settings**:
+   - **Environment**: `Python 3`
+   - **Build Command**: `./build.sh` (This automatically installs Python requirements and builds the Vite React frontend)
+   - **Start Command**: `gunicorn app:app`
+3. **Environment Variables**: Add your `GEMINI_API_KEY` and `SECRET_KEY` in the Render dashboard.
+4. **Deploy**: Click Deploy! The React UI will be served natively through the Flask backend.
+
 ## 📁 Project Structure
 
 ```text
