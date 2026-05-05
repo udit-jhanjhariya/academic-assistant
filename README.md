@@ -1,5 +1,7 @@
 # AI Academic Assistant Pro
 
+**🚀 Live Demo:** [https://academic-assistant-77ej.onrender.com](https://academic-assistant-77ej.onrender.com)
+
 AI Academic Assistant Pro is a robust, production-ready Retrieval-Augmented Generation (RAG) web application. Designed for students, researchers, and professionals, it allows users to upload academic documents (PDFs, syllabi, research papers) and interactively extract insights from them using powerful natural language processing.
 
 Powered by **Google's Gemini** models and **LangChain**, this system heavily reduces AI hallucinations by strictly grounding its responses in the retrieved document context.
