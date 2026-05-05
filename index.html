@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body class="light-mode">
     <div class="app-background">
@@ -80,6 +81,10 @@
                     <button class="attachment-btn" title="Attach Document" onclick="document.getElementById('file-upload').click()">
                         <i class="fa-solid fa-paperclip"></i>
                     </button>
+                    <select id="mode-selector" class="mode-select" title="Select Study Mode">
+                        <option value="qna">Q&A Mode</option>
+                        <option value="research">Research Extraction</option>
+                    </select>
                     <textarea id="user-input" placeholder="Ask a question about your documents..." rows="1"></textarea>
                     <button id="send-btn" class="send-btn" title="Send Message">
                         <i class="fa-solid fa-paper-plane"></i>

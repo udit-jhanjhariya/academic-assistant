@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearChatBtn = document.getElementById('clear-chat-btn');
 
     // API URL
-    const API_BASE_URL = 'http://127.0.0.1:5000/api';
+    const API_BASE_URL = '/api';
 
     // State
     let files = [];
@@ -176,18 +176,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const contentDiv = document.createElement('div');
         contentDiv.className = 'message-content';
 
-        // Basic markdown formatting (bold)
-        const formattedText = text
-            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\n/g, '<br>');
-
-        contentDiv.innerHTML = formattedText;
+        if (text) {
+            if (sender === 'user' || sender === 'sys') {
+                contentDiv.textContent = text;
+            } else {
+                contentDiv.innerHTML = marked.parse(text);
+            }
+        }
 
         messageDiv.appendChild(avatarDiv);
         messageDiv.appendChild(contentDiv);
 
         chatArea.appendChild(messageDiv);
         scrollToBottom();
+        
+        return { contentDiv, messageDiv };
     }
 
     function showTypingIndicator() {
@@ -241,23 +244,80 @@ document.addEventListener('DOMContentLoaded', () => {
         showTypingIndicator();
 
         try {
+            const modeSelector = document.getElementById('mode-selector');
             const response = await fetch(`${API_BASE_URL}/chat`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ message: text })
+                body: JSON.stringify({ 
+                    message: text,
+                    mode: modeSelector ? modeSelector.value : 'qna' 
+                })
             });
 
             hideTypingIndicator();
-            const data = await response.json();
 
-            if (response.ok) {
-                addMessage(data.response, 'ai');
-            } else {
+            if (!response.ok) {
+                const data = await response.json();
                 addMessage(`❌ Error: ${data.error}`, 'sys');
+                isWaitingForResponse = false;
+                return;
             }
+
+            const { contentDiv, messageDiv } = addMessage("", 'ai');
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder('utf-8');
+            let isFirstChunk = true;
+            let fullText = "";
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                
+                const chunk = decoder.decode(value, { stream: true });
+                
+                if (isFirstChunk) {
+                    isFirstChunk = false;
+                    if (chunk.startsWith("SOURCES: ")) {
+                        const newlinesIdx = chunk.indexOf("\n\n");
+                        if (newlinesIdx !== -1) {
+                            try {
+                                const sourcesJson = chunk.substring(9, newlinesIdx);
+                                const sources = JSON.parse(sourcesJson);
+                                
+                                // Render sources pills
+                                if (sources && sources.length > 0) {
+                                    const sourcesContainer = document.createElement('div');
+                                    sourcesContainer.className = 'sources-container';
+                                    sources.forEach(src => {
+                                        const pill = document.createElement('span');
+                                        pill.className = 'source-pill';
+                                        pill.innerHTML = `<i class="fa-solid fa-file-lines"></i> ${src.filename} (p. ${src.page})`;
+                                        sourcesContainer.appendChild(pill);
+                                    });
+                                    messageDiv.appendChild(sourcesContainer);
+                                }
+                            } catch (e) {
+                                console.error("Error parsing sources", e);
+                            }
+                            
+                            const remaining = chunk.substring(newlinesIdx + 2);
+                            fullText += remaining;
+                            contentDiv.innerHTML = marked.parse(fullText);
+                            scrollToBottom();
+                            continue;
+                        }
+                    }
+                }
+                
+                fullText += chunk;
+                contentDiv.innerHTML = marked.parse(fullText);
+                scrollToBottom();
+            }
+
         } catch (error) {
+            console.error(error);
             hideTypingIndicator();
             addMessage("❌ Connection error: Could not reach the backend API. Make sure app.py is running.", 'sys');
         }

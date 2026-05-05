@@ -19,3 +19,12 @@ env/
 .vscode/
 .idea/
 .DS_Store
+
+# React Frontend
+ui/node_modules/
+ui/dist/
+ui/.env*
+
+# Vector Stores and Logs
+faiss_indexes/
+ragas_evaluation_logs.jsonl

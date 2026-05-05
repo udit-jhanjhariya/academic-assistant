@@ -525,6 +525,99 @@ body {
     color: var(--primary);
 }
 
+/* Mode Selector */
+.mode-select {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem;
+    outline: none;
+    cursor: pointer;
+    border-right: 1px solid var(--border);
+    margin-right: 0.5rem;
+}
+
+.mode-select:focus {
+    color: var(--primary);
+}
+
+/* Source Pills */
+.sources-container {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.source-pill {
+    font-size: 0.75rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: all 0.2s;
+    border: 1px solid rgba(79, 70, 229, 0.2);
+}
+
+.source-pill i {
+    font-size: 0.7rem;
+}
+
+.source-pill:hover {
+    background: var(--primary);
+    color: white;
+}
+
+body.dark-mode .source-pill {
+    background: rgba(129, 140, 248, 0.15);
+    color: #a5b4fc;
+    border-color: rgba(129, 140, 248, 0.3);
+}
+
+body.dark-mode .source-pill:hover {
+    background: var(--primary);
+    color: #0f172a;
+}
+
+/* Markdown styling inside message */
+.message-content h1, .message-content h2, .message-content h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.message-content p {
+    margin-bottom: 0.75rem;
+}
+.message-content ul, .message-content ol {
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+}
+.message-content pre {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin-bottom: 0.75rem;
+}
+.message-content code {
+    font-family: monospace;
+    background: rgba(0,0,0,0.1);
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+}
+body.dark-mode .message-content code {
+    background: rgba(255,255,255,0.1);
+}
+
 #user-input {
     flex: 1;
     border: none;
