@@ -5,6 +5,7 @@
 uploads/
 *.pdf
 *.txt
+!requirements.txt
 *.doc
 *.docx
 
